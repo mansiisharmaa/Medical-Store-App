@@ -2,6 +2,12 @@
 
 An offline-first Flutter app for managing a pharmacy's medicine, supplier, and billing records. The app stores records on the device using SQFlite and validates data during record changes.
 
+## Screenshot
+
+<img src="medical-store.jpg" alt="Medical Store dashboard" width="320">
+
+Captured from the running Flutter web build at a phone-sized viewport.
+
 ## Try the offline workflow
 
 1. On an Android device or emulator, open the app and turn off network access.
