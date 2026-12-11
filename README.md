@@ -2,11 +2,13 @@
 
 An offline-first Flutter app for managing a pharmacy's medicine, supplier, and billing records. The app stores records on the device using SQFlite and validates data during record changes.
 
-## Screenshot
+## Screenshots
 
-<img src="medical-store.jpg" alt="Medical Store dashboard" width="320">
+| Inventory · Demo data | Dashboard |
+| --- | --- |
+| <img src="medical-store-inventory-demo.jpg" alt="Medical Store inventory with five fictional medicine records" width="300"> | <img src="medical-store.jpg" alt="Medical Store dashboard" width="300"> |
 
-Captured from the running Flutter web build at a phone-sized viewport.
+Captured from the running Flutter web build at a phone-sized viewport. Inventory quantities and prices are sample values stored in the local demo database.
 
 ## Try the offline workflow
 
@@ -26,3 +28,4 @@ flutter run
 The entry point is [`lib/main.dart`](lib/main.dart). The Android offline workflow uses a local SQLite database and requires no Firebase setup.
 
 [View the developer portfolio](https://mansiisharmaa.github.io/myportfolio/#projects)
+
