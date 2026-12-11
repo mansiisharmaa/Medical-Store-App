@@ -10,6 +10,12 @@ An offline-first Flutter app for managing a pharmacy's medicine, supplier, and b
 
 Captured from the running Flutter web build at a phone-sized viewport. Inventory quantities and prices are sample values stored in the local demo database.
 
+<details>
+  <summary>Play GIF preview</summary>
+  <p><img src="medical-store-preview.gif" alt="Medical Store dashboard and demo inventory" width="320"></p>
+  <p>Slideshow of screenshots from the running Flutter app.</p>
+</details>
+
 ## Try the offline workflow
 
 1. On an Android device or emulator, open the app and turn off network access.
@@ -28,4 +34,5 @@ flutter run
 The entry point is [`lib/main.dart`](lib/main.dart). The Android offline workflow uses a local SQLite database and requires no Firebase setup.
 
 [View the developer portfolio](https://mansiisharmaa.github.io/myportfolio/#projects)
+
 
