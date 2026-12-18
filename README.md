@@ -4,6 +4,8 @@ A Flutter pharmacy app for Android and the web: inventory with stock and expiry 
 
 **Live demo (web):** https://mansiisharmaa.github.io/medical-store-webapp/
 
+**Demo staff sign-in:** see [Sign in](https://github.com/mansiisharmaa/medical-store-webapp#sign-in) in the demo repository. It works in the web demo and in the Android app.
+
 **Android app:** download `medical-store.apk` from the [latest release](https://github.com/mansiisharmaa/Medical-Store-App/releases/latest).
 
 ## Screenshots
