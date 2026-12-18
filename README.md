@@ -2,6 +2,8 @@
 
 An offline-first Flutter app for managing a pharmacy's medicine, supplier, and billing records. The app stores records on the device using SQFlite and validates data during record changes.
 
+**Live demo:** https://mansiisharmaa.github.io/medical-store-webapp/ — a web build of the app with 200 sample medicines, so it can be tried in the browser. The demo's source is in [medical-store-webapp](https://github.com/mansiisharmaa/medical-store-webapp).
+
 ## Screenshots
 
 | Dashboard and inventory · GIF | Dashboard |
