@@ -1,0 +1,54 @@
+name: Build Android app
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: build
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          cache: true
+      - run: flutter --version
+      - run: flutter pub get
+      - name: Analyze
+        run: flutter analyze --no-fatal-infos --no-fatal-warnings
+      - name: Test
+        run: flutter test
+      - name: Add the Android project
+        run: |
+          flutter create --platforms=android --org com.mansi --project-name medical_store .
+          rm -f test/widget_test.dart
+          sed -i 's/android:label="medical_store"/android:label="Medical Store"/' android/app/src/main/AndroidManifest.xml
+          grep -n "applicationId\|namespace" android/app/build.gradle*
+      - name: Build APK
+        run: |
+          flutter build apk --release
+          cp build/app/outputs/flutter-apk/app-release.apk medical-store.apk
+      - uses: actions/upload-artifact@v4
+        with:
+          name: medical-store-apk
+          path: medical-store.apk
+          retention-days: 30
+      - name: Publish the APK as a release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release view android >/dev/null 2>&1 || gh release create android --title "Android app" --notes "The latest Android build of Medical Store Inventory. Install medical-store.apk on an Android phone. It uses the same Firebase database as the web demo." --latest
+          gh release upload android medical-store.apk --clobber
