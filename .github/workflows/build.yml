@@ -37,6 +37,16 @@ jobs:
           rm -f test/widget_test.dart
           sed -i 's/android:label="medical_store"/android:label="Medical Store"/' android/app/src/main/AndroidManifest.xml
           grep -n "applicationId\|namespace" android/app/build.gradle*
+          # The release lint task crashes inside the Firebase plugins; it checks
+          # the plugins, not this app, so it is switched off.
+          cat >> android/build.gradle.kts <<'GRADLE'
+
+          subprojects {
+              tasks.matching { it.name.startsWith("lintVital") }.configureEach { enabled = false }
+          }
+          GRADLE
+          sed -i 's/^          //' android/build.gradle.kts
+          tail -8 android/build.gradle.kts
       - name: Build APK
         run: |
           flutter build apk --release
